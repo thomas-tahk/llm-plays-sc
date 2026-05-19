@@ -6,7 +6,26 @@ This is a personal, exploratory project. The goal is to see what happens when a 
 
 ## Status
 
-**Draft.** Phase 0 (investigation + feasibility spike) starts next session.
+**Phase 0 in progress.** Wire-protocol IPC loopback works end-to-end (`scripts/loopback.sh`); JBWAPI hello-world spike still pending.
+
+## Quick start — IPC loopback
+
+Validates the bot↔strategist wire protocol with a stub bot and a scripted strategist. No JBWAPI, no LLM, no StarCraft install required.
+
+```sh
+# One-time: create a venv and install the strategist with dev deps
+python3 -m venv .venv
+.venv/bin/pip install -e ./strategist[dev]
+
+# Run the protocol unit tests
+.venv/bin/pytest strategist/tests/
+
+# Run the end-to-end loopback (builds the Java stub bot with plain javac,
+# launches both processes, asserts a clean Handshake + DecisionBundle exchange)
+./scripts/loopback.sh
+```
+
+Requires JDK 17+ and Python 3.10+.
 
 ## Architecture at a glance
 
