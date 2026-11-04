@@ -4,7 +4,7 @@
 
 An LLM acts as **strategist** over a hand-coded execution layer to play StarCraft: Brood War. Bot in Java/Kotlin (JBWAPI), strategist in Python (Anthropic SDK), JSON-over-socket IPC between them.
 
-**Status:** Draft design only. No bot code yet. Phase 0 = JBWAPI hello-world spike on macOS arm64 + one other OS.
+**Status:** Draft design only. No bot code yet. Phase 0 = JBWAPI hello-world spike on Windows first, then Linux (ADR-0006).
 
 ## Read first
 
@@ -33,7 +33,7 @@ A clunky-but-working first cut is a legitimate iteration zero — the goal is to
 
 ## Phase 0 next steps
 
-The single open spike is **JBWAPI hello-world on macOS arm64 + one other OS**. Goal: a worker mines and a building constructs under our control. Time-boxed to one session. Fallbacks (TorchCraft revival, C++-bot fork, sc-docker) only if JBWAPI fails. See ADR-0002 and Section 5 of the design doc.
+The single open spike is **JBWAPI hello-world on Windows first, then Linux** (ADR-0006). Goal: a worker mines and a building constructs under our control. Time-boxed to one session per OS. First resolution item inside the spike is StarCraft client/version compatibility (classic BWAPI vs. Remastered). Runbook: `docs/setup/windows-spike-runbook.md`. Fallbacks (TorchCraft revival, C++-bot fork, sc-docker) only if JBWAPI fails. See ADR-0001, ADR-0002, ADR-0006, and Section 5 of the design doc.
 
 ## Working with the user
 

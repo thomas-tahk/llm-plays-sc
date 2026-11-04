@@ -43,7 +43,7 @@ Each phase is a gate, not an estimate. We don't move on until the gate criteria 
 Output: research notes under `docs/research/`, ADRs locking in choices, and a working JBWAPI hello-world.
 
 - Research already complete (committed at scaffold time): BWAPI/OpenBW ecosystem, LLM-RTS prior art.
-- **Single spike**: JBWAPI hello-world on macOS arm64 + one other OS. Goal is a worker mining or building constructing under our control. Time-boxed to one session.
+- **Single spike**: JBWAPI hello-world on two OSes — **Windows first, then Linux** (revised by ADR-0006; macOS arm64 dropped from the critical path). Goal is a worker mining or building constructing under our control. Time-boxed to one session per OS.
 - Pick Java vs. Kotlin (small ADR).
 - Gate: hello-world runs on two OSes. If it doesn't, pick one fallback (TorchCraft revival, C++-bot fork, sc-docker) — decision made then, not now.
 
